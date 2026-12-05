@@ -2,8 +2,6 @@
 
 VoiceMind is a local speech intelligence studio for Project 08/25 of the 90-Day AI Engineering Challenge. It addresses a common media workflow: turning an audio or video recording into an editable, timestamped transcript and accessible subtitles, or turning text into downloadable speech.
 
-![VoiceMind dashboard](docs/screenshots/dashboard.png)
-
 ## What you can do
 
 - Upload audio or MP4 video, extract its audio, or record a microphone sample and preview it.
@@ -44,9 +42,21 @@ See [Evaluation Report](docs/EVALUATION_REPORT.md) for measured WER, CER, latenc
 
 ## Screenshots
 
-- [Audio and transcription workspace](docs/screenshots/transcription.png)
-- [Text-to-Speech workspace](docs/screenshots/speech.png)
-- [In-app Guide](docs/screenshots/guide.png)
+### Dashboard
+
+![VoiceMind dashboard with app introduction, project idea, and local model status](docs/screenshots/dashboard.png)
+
+### Audio & Transcription
+
+![VoiceMind audio workspace with waveform and editable transcript](docs/screenshots/transcription.png)
+
+### Text-to-Speech
+
+![VoiceMind text-to-speech workspace with voice settings and generated audio](docs/screenshots/speech.png)
+
+### In-app Guide
+
+![VoiceMind step-by-step usage guide](docs/screenshots/guide.png)
 
 ## Privacy and scope
 
