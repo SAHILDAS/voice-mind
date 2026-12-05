@@ -1,0 +1,13 @@
+.venv/
+.cache/
+data/
+models/
+__pycache__/
+.pytest_cache/
+frontend/dist/
+frontend/node_modules/
+*.sqlite3
+.env
+.agents/
+.aws/
+.codex/

@@ -1,0 +1,13 @@
+{
+  "name": "voicemind-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "node --check app.js"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0"
+  }
+}
