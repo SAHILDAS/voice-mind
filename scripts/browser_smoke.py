@@ -57,10 +57,11 @@ class Browser:
 
 def run(browser, base, fixture):
     browser.call("Page.enable")
-    browser.call("Emulation.setDeviceMetricsOverride", width=1440, height=1000,
+    browser.call("Emulation.setDeviceMetricsOverride", width=1440, height=1100,
                  deviceScaleFactor=1, mobile=False)
     browser.call("Page.navigate", url=base)
     browser.wait_text("#models", "Piper")
+    browser.wait_text("#project-idea-heading", "The idea behind VoiceMind")
     browser.screenshot("dashboard")
 
     browser.evaluate("location.hash = '#audio'")
@@ -99,7 +100,7 @@ def run(browser, base, fixture):
     browser.screenshot("speech")
 
     browser.evaluate("location.hash = '#guide'")
-    browser.wait_text("#view h1", "Guide")
+    browser.wait_text("#view h1", "How to use VoiceMind")
     browser.wait_text("#view", "Create processed copy")
     browser.screenshot("guide")
 

@@ -29,10 +29,14 @@
       <div class="hero-inner">
         <span class="hero-label"><i data-icon="wave"></i> SPEECH AI WORKSPACE</span>
         <h1>Turn audio into<br><em>understanding.</em></h1>
-        <p>Inspect sound, turn speech into editable text, and synthesize new audio. VoiceMind shows how signal processing and speech models work together, locally on your CPU.</p>
+        <p>VoiceMind is a local speech AI studio for inspecting recordings, turning speech into editable transcripts, and generating downloadable audio.</p>
         <div class="actions"><a class="button primary" href="#audio"><i data-icon="mic"></i> Open audio workspace <i data-icon="arrow"></i></a><a class="button ghost" href="#guide">Read the guide</a></div>
       </div>
       <canvas id="hero-wave" aria-hidden="true"></canvas>
+    </section>
+    <section class="card panel project-idea" aria-labelledby="project-idea-heading">
+      <div><h2 id="project-idea-heading">The idea behind VoiceMind</h2><p>VoiceMind brings the steps of a speech AI pipeline into one workspace. See where the recording is quiet, compare an original with a processed copy, then review what Whisper heard. Use Piper to explore the reverse workflow, from written text to spoken audio. Both models run on your CPU.</p></div>
+      <a href="#guide" class="button ghost">See how it works <i data-icon="arrow"></i></a>
     </section>
     <section class="section">
       <div class="section-head"><div><h2>Studio tools</h2><p>Choose a workflow to get started.</p></div></div>
@@ -90,14 +94,52 @@
     <section class="card panel"><div id="history-list">Loading…</div></section>
   </template>
   <template id="guide">
-    <div class="page-title"><h1>Guide</h1><p>Learn the studio workflows, from a recording to a transcript or a new audio file.</p></div>
+    <div class="page-title"><h1>How to use VoiceMind</h1><p>Follow a workflow from your first recording to a saved transcript or audio file.</p></div>
     <div class="guide">
-      <article class="card panel stack"><h2>1. Add or record audio</h2><p>Open <a href="#audio">Audio &amp; Transcription</a>. Choose a supported file and select Upload file. For microphone input, start recording, grant browser permission, stop, and preview the recording before uploading it. Use localhost or HTTPS for microphone access.</p></article>
-      <article class="card panel stack"><h2>2. Inspect and prepare</h2><p>Use the audio player, waveform, and metadata to inspect the source. Try mono conversion or normalization with Create processed copy. VoiceMind keeps the source and adds the derivative to Previous recordings.</p></article>
-      <article class="card panel stack"><h2>3. Transcribe, edit, and export</h2><p>Choose automatic detection, English, or Hindi. Select Transcribe audio. Click a segment’s timestamp to seek, edit the text, and save. Download TXT for plain text, JSON for structured segments, or SRT/VTT for captioning.</p></article>
-      <article class="card panel stack"><h2>4. Generate speech</h2><p>In <a href="#speech">Text-to-Speech</a>, enter text, choose Alba and a speed, and select Generate speech. Listen to the result and download the WAV file.</p></article>
-      <article class="card panel stack"><h2>5. Read the results</h2><p><a href="#history">Processing History</a> lets you reopen results. The waveform shows amplitude over time. VAD estimates speech regions. Whisper converts acoustic features to text tokens. Piper converts text into a waveform.</p></article>
-      <article class="card panel stack"><h2>Model and language limits</h2><p>The dashboard shows whether the local model files are installed. Microphone uploads run in batch. English and Hindi are available in the transcription controls. The default model’s Hindi output needs careful review. Odia language selection is unavailable, and the installed synthesis voice is English.</p></article>
+      <article class="card panel stack">
+        <h2>1. Add a recording</h2>
+        <ol>
+          <li>Open <a href="#audio">Audio &amp; Transcription</a>.</li>
+          <li>For an existing audio or video file, choose it and select <strong>Upload file</strong>.</li>
+          <li>For a microphone recording, select <strong>Start recording</strong> and grant browser permission. Select <strong>Stop recording</strong>, preview the clip, then select <strong>Upload recording</strong>.</li>
+        </ol>
+      </article>
+      <article class="card panel stack">
+        <h2>2. Inspect and prepare the audio</h2>
+        <ol>
+          <li>Play the recording or click its waveform to seek. Check the sample rate and channel count below the file name.</li>
+          <li>Select <strong>Detect speech regions</strong> to highlight likely speech on the waveform.</li>
+          <li>Choose a preprocessing operation and select <strong>Create processed copy</strong>. The original stays available under <strong>Previous recordings</strong>.</li>
+        </ol>
+      </article>
+      <article class="card panel stack">
+        <h2>3. Transcribe, edit, and export</h2>
+        <ol>
+          <li>Choose automatic detection, English, or Hindi, then select <strong>Transcribe audio</strong>.</li>
+          <li>Click a segment’s timestamp to jump to that part of the recording. Correct the text and select <strong>Save edits</strong>.</li>
+          <li>Download <strong>TXT</strong> for plain text, <strong>JSON</strong> for timestamped data, or <strong>SRT</strong> or <strong>VTT</strong> for captions.</li>
+        </ol>
+      </article>
+      <article class="card panel stack">
+        <h2>4. Generate speech</h2>
+        <ol>
+          <li>Open <a href="#speech">Text-to-Speech</a> and enter the text you want to hear.</li>
+          <li>Select the English Alba voice, adjust the speed, and select <strong>Generate speech</strong>.</li>
+          <li>Play the result and select <strong>Download WAV</strong> to save it.</li>
+        </ol>
+      </article>
+      <article class="card panel stack">
+        <h2>5. Find earlier results</h2>
+        <p>Open <a href="#history">Processing History</a> to check job status. Select <strong>Open</strong> next to a successful transcription or speech synthesis job to return to its result.</p>
+      </article>
+      <article class="card panel stack">
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>Model unavailable:</strong> Check <strong>Local models</strong> on the <a href="#dashboard">Dashboard</a> and complete local model setup if needed.</li>
+          <li><strong>Microphone blocked:</strong> Use localhost or HTTPS and check the site’s microphone permission.</li>
+          <li><strong>Transcript errors:</strong> Choose the spoken language and review the output against playback, especially for Hindi. The installed model has no Odia selection.</li>
+        </ul>
+      </article>
     </div>
   </template>
 </body>
